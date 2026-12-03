@@ -3,6 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { supabase, ARTWORK_BUCKET, artworkImageUrl } from "../supabaseClient";
 import { useAuth } from "./AuthContext";
 import useLegalDocuments from "./useLegalDocuments";
+import { namesMatch, signingAgent, downloadSignedCopy } from "./signedCopy";
 import { compressImage } from "./imageUtils";
 import { formatDate, formatSize, pricingLine } from "./format";
 import "./Portal.css";
@@ -298,7 +299,7 @@ function MyProfile({ profile, onSaved }) {
 }
 
 /* ---------- Documents ---------- */
-function MyDocuments({ docs, acceptances }) {
+function MyDocuments({ docs, acceptances, signatures }) {
   return (
     <div className="pt-card">
       <table className="pt-table">
@@ -306,22 +307,33 @@ function MyDocuments({ docs, acceptances }) {
           <tr>
             <th>Document</th>
             <th>Version</th>
-            <th>Accepted on</th>
+            <th>Signed on</th>
+            <th>Signed as</th>
             <th />
           </tr>
         </thead>
         <tbody>
           {docs.map((doc) => {
             const acc = acceptances.find((a) => a.document_id === doc.id);
+            const sig = signatures.find((x) => x.document_id === doc.id);
             return (
               <tr key={doc.id}>
                 <td>{doc.title}</td>
                 <td>{doc.version}</td>
                 <td>{acc ? formatDate(acc.accepted_at) : <span className="pt-error">Not yet accepted</span>}</td>
+                <td>{sig ? sig.signed_name : <span className="pt-muted">—</span>}</td>
                 <td>
                   <Link to={`/legal/${doc.slug}`} target="_blank" rel="noreferrer">
                     Read
                   </Link>
+                  {sig && (
+                    <>
+                      {" · "}
+                      <button type="button" className="pt-link-btn" onClick={() => downloadSignedCopy(doc, sig)}>
+                        Download signed copy
+                      </button>
+                    </>
+                  )}
                 </td>
               </tr>
             );
@@ -333,14 +345,26 @@ function MyDocuments({ docs, acceptances }) {
 }
 
 /* ---------- Banner asking to accept updated documents ---------- */
-function AcceptUpdates({ userId, missing, onAccepted }) {
+function AcceptUpdates({ userId, fullName, missing, onAccepted }) {
   const [checked, setChecked] = useState(false);
+  const [typedName, setTypedName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   async function accept() {
-    setSaving(true);
     setError("");
+    if (!namesMatch(typedName, fullName)) {
+      return setError(`Please type your full name exactly as it appears on your profile ("${fullName}") to sign.`);
+    }
+    setSaving(true);
+    const agent = signingAgent();
+    const { error: sigErr } = await supabase.from("document_signatures").insert(
+      missing.map((d) => ({ user_id: userId, document_id: d.id, signed_name: typedName.trim(), user_agent: agent }))
+    );
+    if (sigErr && !/duplicate|unique|schema cache|does not exist/i.test(sigErr.message)) {
+      setSaving(false);
+      return setError(sigErr.message);
+    }
     const { error: err } = await supabase
       .from("document_acceptances")
       .insert(missing.map((d) => ({ user_id: userId, document_id: d.id })));
@@ -370,6 +394,12 @@ function AcceptUpdates({ userId, missing, onAccepted }) {
         <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
         <span>I have read and accept these documents</span>
       </label>
+      {checked && (
+        <label className="pt-field pt-sign">
+          <span>Type your full name to sign</span>
+          <input value={typedName} onChange={(e) => setTypedName(e.target.value)} placeholder={fullName || "Your full name"} autoComplete="off" />
+        </label>
+      )}
       {error && <p className="pt-error">{error}</p>}
       <button className="pt-btn" disabled={!checked || saving} onClick={accept}>
         {saving ? "Saving…" : "Accept"}
@@ -385,13 +415,19 @@ export default function ArtistDashboard() {
   const [tab, setTab] = useState("artworks");
   const [artworks, setArtworks] = useState([]);
   const [acceptances, setAcceptances] = useState([]);
+  const [signatures, setSignatures] = useState([]);
 
   const loadData = useCallback(async () => {
     if (!user) return;
-    const [{ data: arts }, { data: accs }] = await Promise.all([
+    const [{ data: arts }, { data: accs }, { data: sigs }] = await Promise.all([
       supabase.from("artworks").select("*").eq("artist_id", user.id).order("created_at", { ascending: false }),
       supabase.from("document_acceptances").select("document_id, accepted_at").eq("user_id", user.id),
+      supabase
+        .from("document_signatures")
+        .select("document_id, signed_name, signed_at, document_hash")
+        .eq("user_id", user.id),
     ]);
+    setSignatures(sigs || []);
     setArtworks(arts || []);
     setAcceptances(accs || []);
   }, [user]);
@@ -440,7 +476,7 @@ export default function ArtistDashboard() {
       )}
 
       {missing.length > 0 && docs.length > 0 ? (
-        <AcceptUpdates userId={user.id} missing={missing} onAccepted={loadData} />
+        <AcceptUpdates userId={user.id} fullName={profile.full_name} missing={missing} onAccepted={loadData} />
       ) : (
         <>
           <nav className="pt-tabs">
@@ -466,7 +502,7 @@ export default function ArtistDashboard() {
             />
           )}
           {tab === "profile" && <MyProfile profile={profile} onSaved={refreshProfile} />}
-          {tab === "documents" && <MyDocuments docs={docs} acceptances={acceptances} />}
+          {tab === "documents" && <MyDocuments docs={docs} acceptances={acceptances} signatures={signatures} />}
         </>
       )}
     </div>

@@ -660,3 +660,15 @@
     font-size: 14px;
   }
 }
+
+/* ---------- Electronic signature field ---------- */
+.pt-sign {
+  margin-top: 12px;
+  max-width: 420px;
+}
+
+.pt-sign input {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+}

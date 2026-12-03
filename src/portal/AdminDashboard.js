@@ -87,6 +87,7 @@ function ArtistsTab({ artists, acceptances, artworks, onChanged }) {
                         <li key={x.id}>
                           {x.legal_documents?.title} (version {x.legal_documents?.version}) on{" "}
                           {new Date(x.accepted_at).toLocaleString("en-IN")}
+                          {x.signed_name ? ` · signed as "${x.signed_name}"` : ""}
                         </li>
                       ))}
                     </ul>
@@ -353,7 +354,14 @@ export default function AdminDashboard() {
     setArtists((p.data || []).filter((x) => x.role !== "admin"));
     setArtworks(a.data || []);
     setDocs(d.data || []);
-    setAcceptances(acc.data || []);
+    const { data: sigs } = await supabase
+      .from("document_signatures")
+      .select("user_id, document_id, signed_name");
+    const sigMap = {};
+    (sigs || []).forEach((x) => {
+      sigMap[`${x.user_id}|${x.document_id}`] = x.signed_name;
+    });
+    setAcceptances((acc.data || []).map((x) => ({ ...x, signed_name: sigMap[`${x.user_id}|${x.document_id}`] })));
   }, [isAdmin]);
 
   useEffect(() => {

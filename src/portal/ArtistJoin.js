@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import useLegalDocuments from "./useLegalDocuments";
+import { namesMatch, signingAgent } from "./signedCopy";
 import "./Portal.css";
 
 export default function ArtistJoin() {
@@ -17,6 +18,7 @@ export default function ArtistJoin() {
     confirm: "",
   });
   const [accepted, setAccepted] = useState({});
+  const [signatures, setSignatures] = useState({});
   const [openDoc, setOpenDoc] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -32,6 +34,11 @@ export default function ArtistJoin() {
     if (form.password.length < 8) return setError("Please choose a password of at least 8 characters.");
     if (form.password !== form.confirm) return setError("The two passwords don't match.");
     if (!allAccepted) return setError("Please read and accept each document below to continue.");
+    const unsigned = docs.find((d) => !namesMatch(signatures[d.id], form.full_name));
+    if (unsigned)
+      return setError(
+        `To sign "${unsigned.title}", type your full name exactly as you entered it above ("${form.full_name.trim()}").`
+      );
 
     setSubmitting(true);
     const { data, error: err } = await supabase.auth.signUp({
@@ -43,6 +50,8 @@ export default function ArtistJoin() {
           phone: form.phone.trim(),
           city: form.city.trim(),
           accepted_documents: docs.map((d) => d.id),
+          signatures: Object.fromEntries(docs.map((d) => [d.id, (signatures[d.id] || "").trim()])),
+          signing_agent: signingAgent(),
         },
       },
     });
@@ -113,6 +122,11 @@ export default function ArtistJoin() {
         </div>
 
         <h2 className="pt-subtitle">Agreements</h2>
+        <p className="pt-muted">
+          Read each document, tick to accept, then type your full name to sign it. Typing your name is
+          your electronic signature. We record your name, the date and time, and the version you
+          signed, and you can download a signed copy from your portal at any time.
+        </p>
         {docsLoading && <p className="pt-muted">Loading documents…</p>}
         {docsError && <p className="pt-error">{docsError}</p>}
         {docs.map((doc) => (
@@ -138,6 +152,17 @@ export default function ArtistJoin() {
               </button>
             </div>
             {openDoc === doc.id && <div className="pt-doc-body">{doc.body}</div>}
+            {accepted[doc.id] && (
+              <label className="pt-field pt-sign">
+                <span>Type your full name to sign</span>
+                <input
+                  value={signatures[doc.id] || ""}
+                  onChange={(e) => setSignatures({ ...signatures, [doc.id]: e.target.value })}
+                  placeholder={form.full_name || "Your full name"}
+                  autoComplete="off"
+                />
+              </label>
+            )}
           </div>
         ))}
 
