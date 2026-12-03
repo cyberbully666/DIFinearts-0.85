@@ -672,3 +672,27 @@
   font-size: 20px;
   font-style: italic;
 }
+
+/* ---------- Review & sign flow ---------- */
+.pt-flow { max-width: 760px; margin: 0 auto; }
+.pt-stepper { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0 0 12px; flex-wrap: wrap; }
+.pt-stepper li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #888; }
+.pt-stepper li.current { color: #111; font-weight: 600; }
+.pt-stepper li.done { color: #2a7a3b; }
+.pt-stepper-dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+.pt-step-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.pt-step-head .pt-subtitle { margin: 0; }
+.pt-reader-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.pt-reader-tools select { max-width: 100%; padding: 6px 8px; font-size: 14px; }
+.pt-progress { height: 3px; background: var(--pt-line); border-radius: 2px; overflow: hidden; }
+.pt-progress div { height: 100%; background: #111; transition: width 0.15s; }
+.pt-reader { height: 55vh; min-height: 280px; overflow-y: auto; padding: 18px 20px; background: #fff; border: 1px solid var(--pt-line); border-radius: 0 0 8px 8px; font-size: 15px; line-height: 1.7; color: #222; }
+.pt-reader-h { font-size: 15px; margin: 22px 0 6px; letter-spacing: 0.02em; }
+.pt-reader-p { margin: 0 0 6px; white-space: pre-wrap; }
+.pt-reader-gap { height: 6px; }
+.pt-reader-hint { margin: 8px 0 0; font-size: 13px; }
+.pt-sign-box { border: 0; padding: 0; margin: 14px 0 0; }
+.pt-sign-box:disabled { opacity: 0.45; }
+.pt-step-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.pt-btn-ghost { background: transparent; color: #111; border: 1px solid var(--pt-line); }
+@media (max-width: 600px) { .pt-reader { height: 50vh; padding: 14px; } .pt-stepper-label { display: none; } .pt-stepper li.current .pt-stepper-label { display: inline; } }

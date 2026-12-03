@@ -3,7 +3,8 @@ import { Link, Navigate } from "react-router-dom";
 import { supabase, ARTWORK_BUCKET, artworkImageUrl } from "../supabaseClient";
 import { useAuth } from "./AuthContext";
 import useLegalDocuments from "./useLegalDocuments";
-import { namesMatch, signingAgent, downloadSignedCopy } from "./signedCopy";
+import { signingAgent, downloadSignedCopy } from "./signedCopy";
+import SigningFlow from "./SigningFlow";
 import { compressImage } from "./imageUtils";
 import { formatDate, formatSize, pricingLine } from "./format";
 import "./Portal.css";
@@ -346,20 +347,15 @@ function MyDocuments({ docs, acceptances, signatures }) {
 
 /* ---------- Banner asking to accept updated documents ---------- */
 function AcceptUpdates({ userId, fullName, missing, onAccepted }) {
-  const [checked, setChecked] = useState(false);
-  const [typedName, setTypedName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  async function accept() {
+  async function accept(signatures) {
     setError("");
-    if (!namesMatch(typedName, fullName)) {
-      return setError(`Please type your full name exactly as it appears on your profile ("${fullName}") to sign.`);
-    }
     setSaving(true);
     const agent = signingAgent();
     const { error: sigErr } = await supabase.from("document_signatures").insert(
-      missing.map((d) => ({ user_id: userId, document_id: d.id, signed_name: typedName.trim(), user_agent: agent }))
+      missing.map((d) => ({ user_id: userId, document_id: d.id, signed_name: signatures[d.id], user_agent: agent }))
     );
     if (sigErr && !/duplicate|unique|schema cache|does not exist/i.test(sigErr.message)) {
       setSaving(false);
@@ -377,33 +373,18 @@ function AcceptUpdates({ userId, fullName, missing, onAccepted }) {
     <div className="pt-card pt-alert">
       <h2 className="pt-subtitle">Updated agreements</h2>
       <p>
-        We've published new versions of the documents below. Please read and accept them to keep
+        We've published new versions of the documents below. Please review and sign them to keep
         adding artworks.
       </p>
-      <ul>
-        {missing.map((d) => (
-          <li key={d.id}>
-            <Link to={`/legal/${d.slug}`} target="_blank" rel="noreferrer">
-              {d.title}
-            </Link>{" "}
-            <span className="pt-muted">(version {d.version})</span>
-          </li>
-        ))}
-      </ul>
-      <label className="pt-check">
-        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
-        <span>I have read and accept these documents</span>
-      </label>
-      {checked && (
-        <label className="pt-field pt-sign">
-          <span>Type your full name to sign</span>
-          <input value={typedName} onChange={(e) => setTypedName(e.target.value)} placeholder={fullName || "Your full name"} autoComplete="off" />
-        </label>
-      )}
-      {error && <p className="pt-error">{error}</p>}
-      <button className="pt-btn" disabled={!checked || saving} onClick={accept}>
-        {saving ? "Saving…" : "Accept"}
-      </button>
+      <SigningFlow
+        docs={missing}
+        fullName={fullName}
+        submitting={saving}
+        submitLabel="Sign and continue"
+        onBack={() => {}}
+        onComplete={accept}
+        error={error}
+      />
     </div>
   );
 }

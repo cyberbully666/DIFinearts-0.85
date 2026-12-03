@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 import useLegalDocuments from "./useLegalDocuments";
-import { namesMatch, signingAgent } from "./signedCopy";
+import { signingAgent } from "./signedCopy";
+import SigningFlow from "./SigningFlow";
 import "./Portal.css";
 
 export default function ArtistJoin() {
@@ -17,29 +18,25 @@ export default function ArtistJoin() {
     password: "",
     confirm: "",
   });
-  const [accepted, setAccepted] = useState({});
-  const [signatures, setSignatures] = useState({});
-  const [openDoc, setOpenDoc] = useState(null);
+  const [step, setStep] = useState("details");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [checkEmail, setCheckEmail] = useState(false);
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
-  const allAccepted = docs.length > 0 && docs.every((d) => accepted[d.id]);
 
-  async function handleSubmit(e) {
+  function handleContinue(e) {
     e.preventDefault();
     setError("");
-
     if (form.password.length < 8) return setError("Please choose a password of at least 8 characters.");
     if (form.password !== form.confirm) return setError("The two passwords don't match.");
-    if (!allAccepted) return setError("Please read and accept each document below to continue.");
-    const unsigned = docs.find((d) => !namesMatch(signatures[d.id], form.full_name));
-    if (unsigned)
-      return setError(
-        `To sign "${unsigned.title}", type your full name exactly as you entered it above ("${form.full_name.trim()}").`
-      );
+    if (docsLoading || docs.length === 0) return setError("The agreements are still loading. Please try again in a moment.");
+    setStep("sign");
+    window.scrollTo({ top: 0 });
+  }
 
+  async function createAccount(signatures) {
+    setError("");
     setSubmitting(true);
     const { data, error: err } = await supabase.auth.signUp({
       email: form.email.trim(),
@@ -50,7 +47,7 @@ export default function ArtistJoin() {
           phone: form.phone.trim(),
           city: form.city.trim(),
           accepted_documents: docs.map((d) => d.id),
-          signatures: Object.fromEntries(docs.map((d) => [d.id, (signatures[d.id] || "").trim()])),
+          signatures,
           signing_agent: signingAgent(),
         },
       },
@@ -82,16 +79,34 @@ export default function ArtistJoin() {
     );
   }
 
+  if (step === "sign") {
+    return (
+      <div className="pt-page">
+        <p className="pt-eyebrow">Step 2 of 2</p>
+        <h1 className="pt-title">Review and sign</h1>
+        <SigningFlow
+          docs={docs}
+          fullName={form.full_name}
+          submitting={submitting}
+          submitLabel="Sign and create account"
+          onBack={() => setStep("details")}
+          onComplete={createAccount}
+          error={error}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="pt-page pt-narrow">
-      <p className="pt-eyebrow">For artists</p>
+      <p className="pt-eyebrow">For artists · Step 1 of 2</p>
       <h1 className="pt-title">Join DIFinearts</h1>
       <p className="pt-lead">
         Create your artist account to upload your work. Our team reviews every artist and artwork
         before it appears in the catalogue.
       </p>
 
-      <form className="pt-card pt-form" onSubmit={handleSubmit}>
+      <form className="pt-card pt-form" onSubmit={handleContinue}>
         <label className="pt-field">
           <span>Full name</span>
           <input required value={form.full_name} onChange={update("full_name")} autoComplete="name" />
@@ -121,56 +136,13 @@ export default function ArtistJoin() {
           </label>
         </div>
 
-        <h2 className="pt-subtitle">Agreements</h2>
-        <p className="pt-muted">
-          Read each document, tick to accept, then type your full name to sign it. Typing your name is
-          your electronic signature. We record your name, the date and time, and the version you
-          signed, and you can download a signed copy from your portal at any time.
-        </p>
-        {docsLoading && <p className="pt-muted">Loading documents…</p>}
-        {docsError && <p className="pt-error">{docsError}</p>}
-        {docs.map((doc) => (
-          <div key={doc.id} className="pt-doc">
-            <div className="pt-doc-head">
-              <label className="pt-check">
-                <input
-                  type="checkbox"
-                  checked={!!accepted[doc.id]}
-                  onChange={(e) => setAccepted({ ...accepted, [doc.id]: e.target.checked })}
-                />
-                <span>
-                  I have read and accept the <strong>{doc.title}</strong>{" "}
-                  <span className="pt-muted">(version {doc.version})</span>
-                </span>
-              </label>
-              <button
-                type="button"
-                className="pt-link-btn"
-                onClick={() => setOpenDoc(openDoc === doc.id ? null : doc.id)}
-              >
-                {openDoc === doc.id ? "Hide" : "Read"}
-              </button>
-            </div>
-            {openDoc === doc.id && <div className="pt-doc-body">{doc.body}</div>}
-            {accepted[doc.id] && (
-              <label className="pt-field pt-sign">
-                <span>Type your full name to sign</span>
-                <input
-                  value={signatures[doc.id] || ""}
-                  onChange={(e) => setSignatures({ ...signatures, [doc.id]: e.target.value })}
-                  placeholder={form.full_name || "Your full name"}
-                  autoComplete="off"
-                />
-              </label>
-            )}
-          </div>
-        ))}
-
         {error && <p className="pt-error">{error}</p>}
 
-        <button className="pt-btn pt-btn-block" type="submit" disabled={submitting || docsLoading}>
-          {submitting ? "Creating your account…" : "Create artist account"}
+        {docsError && <p className="pt-error">{docsError}</p>}
+        <button className="pt-btn pt-btn-block" type="submit" disabled={docsLoading}>
+          Continue to agreements
         </button>
+        <p className="pt-muted pt-center">Next you'll review and sign the agreements one at a time. Your account is created only after you sign.</p>
         <p className="pt-muted pt-center">
           Already have an account? <Link to="/artists/login">Log in</Link>
         </p>
