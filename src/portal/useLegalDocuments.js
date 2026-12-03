@@ -13,6 +13,8 @@ export default function useLegalDocuments() {
       .from("legal_documents")
       .select("id, slug, title, version, body, published_at")
       .eq("is_current", true)
+      // The placeholder Terms of Use is not asked of artists until the real text is published.
+      .neq("slug", "terms-of-use")
       .order("slug")
       .then(({ data, error: err }) => {
         if (!active) return;
