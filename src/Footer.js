@@ -1,11 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import logo from "./assets/logo.jpg";
+import logo from "./assets/logo-footer.png";
 import "./Footer.css";
 
 const EMAIL = "difinearts.official@gmail.com";
 const PHONE = "+91 88007 54221";
 const PHONE_LINK = "+918800754221";
+const PHONE_2 = "+91 80000 00341";
+const PHONE_2_LINK = "+918000000341";
 
 const Footer = () => {
   return (
@@ -29,6 +31,8 @@ const Footer = () => {
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <br />
             <a href={`tel:${PHONE_LINK}`}>{PHONE}</a>
+            <br />
+            <a href={`tel:${PHONE_2_LINK}`}>{PHONE_2}</a>
           </p>
         </div>
 
