@@ -3,6 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { supabase, artworkImageUrl } from "../supabaseClient";
 import { useAuth } from "./AuthContext";
 import { formatDate, formatSize, pricingLine } from "./format";
+import { openReceipt } from "./welcomePack";
 import "./Portal.css";
 
 const STATUS_TEXT = { pending: "Pending", approved: "Approved", rejected: "Rejected" };
@@ -33,7 +34,7 @@ function countBy(list) {
 }
 
 /* ---------- Artists ---------- */
-function ArtistsTab({ artists, acceptances, artworks, onChanged }) {
+function ArtistsTab({ artists, acceptances, artworks, docs, signatures, onChanged }) {
   const [filter, setFilter] = useState("pending");
   const [openId, setOpenId] = useState(null);
   const shown = artists.filter((a) => filter === "all" || a.status === filter);
@@ -58,6 +59,7 @@ function ArtistsTab({ artists, acceptances, artworks, onChanged }) {
                 <div>
                   <h3>{a.full_name || "(no name)"}</h3>
                   <p className="pt-muted">
+                    {a.registration_number ? `${a.registration_number} · ` : ""}
                     {a.email}
                     {a.phone ? ` · ${a.phone}` : ""}
                     {a.city ? ` · ${a.city}` : ""} · joined {formatDate(a.created_at)} · {works}{" "}
@@ -73,6 +75,15 @@ function ArtistsTab({ artists, acceptances, artworks, onChanged }) {
 
               {open && (
                 <div className="pt-details">
+                  <p>
+                    <button
+                      type="button"
+                      className="pt-link-btn"
+                      onClick={() => openReceipt(a, docs, signatures.filter((x) => x.user_id === a.id))}
+                    >
+                      Registration receipt
+                    </button>
+                  </p>
                   <p>
                     <strong>About:</strong> {a.bio || <span className="pt-muted">Not filled in yet.</span>}
                   </p>
@@ -334,6 +345,7 @@ export default function AdminDashboard() {
   const [artworks, setArtworks] = useState([]);
   const [docs, setDocs] = useState([]);
   const [acceptances, setAcceptances] = useState([]);
+  const [signatures, setSignatures] = useState([]);
 
   const isAdmin = profile?.role === "admin";
 
@@ -356,7 +368,8 @@ export default function AdminDashboard() {
     setDocs(d.data || []);
     const { data: sigs } = await supabase
       .from("document_signatures")
-      .select("user_id, document_id, signed_name");
+      .select("user_id, document_id, signed_name, signed_at, document_hash");
+    setSignatures(sigs || []);
     const sigMap = {};
     (sigs || []).forEach((x) => {
       sigMap[`${x.user_id}|${x.document_id}`] = x.signed_name;
@@ -406,7 +419,7 @@ export default function AdminDashboard() {
 
       {tab === "artworks" && <ArtworksTab artworks={artworks} onChanged={loadData} />}
       {tab === "artists" && (
-        <ArtistsTab artists={artists} acceptances={acceptances} artworks={artworks} onChanged={loadData} />
+        <ArtistsTab artists={artists} acceptances={acceptances} artworks={artworks} docs={docs} signatures={signatures} onChanged={loadData} />
       )}
       {tab === "documents" && (
         <DocumentsTab docs={docs} acceptances={acceptances} artistCount={artists.length} onChanged={loadData} />

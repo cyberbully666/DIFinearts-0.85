@@ -5,6 +5,7 @@ import { useAuth } from "./AuthContext";
 import useLegalDocuments from "./useLegalDocuments";
 import { signingAgent, downloadSignedCopy } from "./signedCopy";
 import SigningFlow from "./SigningFlow";
+import { openWelcomeLetter, openReceipt } from "./welcomePack";
 import { compressImage } from "./imageUtils";
 import { formatDate, formatSize, pricingLine } from "./format";
 import "./Portal.css";
@@ -441,6 +442,18 @@ export default function ArtistDashboard() {
         </div>
         <button className="pt-btn pt-btn-ghost" onClick={signOut}>
           Log out
+        </button>
+      </div>
+
+      <div className="pt-card pt-info">
+        <strong>Registration number: {profile.registration_number || "being assigned"}</strong>
+        <span className="pt-muted"> · </span>
+        <button type="button" className="pt-link-btn" onClick={() => openWelcomeLetter(profile)}>
+          Welcome letter
+        </button>
+        {" · "}
+        <button type="button" className="pt-link-btn" onClick={() => openReceipt(profile, docs, signatures)}>
+          Registration receipt
         </button>
       </div>
 
