@@ -1,4 +1,4 @@
--- DIFinearts: Artist Agreement with penalty blanks moved to Detailed Documents (new version; older versions kept but hidden)
+-- DIFinearts: Artist Agreement, clause 16.6 liquidated damages capped at 5,00,000 (new version)
 do $do$
 declare v int;
 begin
@@ -382,7 +382,7 @@ The Artist shall maintain strict confidentiality and shall not disclose, use, re
 The Parties agree that this clause does not impose a blanket restriction on the Artist’s profession but is strictly limited to protecting the Difinearts Collective L.L.P Company’s legitimate business interests, goodwill, and trade connections, and shall be interpreted accordingly to remain valid under Section 27 of the Indian Contract Act, 1872.
 
 16.6 Liquidated Damages:
-In the event of breach of this clause, the Artist shall be liable to pay liquidated damages of ₹25,00,000/- (Rupees Twenty-Five Lakhs only) to the Difinearts Collective L.L.P Company. The Parties agree that this amount represents a genuine pre-estimate of loss and is not a penalty.
+In the event of breach of this clause, the Artist shall be liable to pay liquidated damages of up to ₹5,00,000/- (Rupees Five Lakhs only) to the Difinearts Collective L.L.P Company, the amount being assessed having regard to the loss caused by the breach. The Parties agree that ₹5,00,000/- is the maximum amount payable under this clause, that it represents a genuine pre-estimate of loss, and that it is not a penalty.
 
 16.7 Injunctive Relief:
 The Difinearts Collective L.L.P Company shall, in addition to damages, be entitled to seek injunction and interim relief under Section 9 of the Arbitration and Conciliation Act, 1996, to restrain such breach.
