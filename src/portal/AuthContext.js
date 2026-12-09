@@ -23,8 +23,19 @@ export function AuthProvider({ children }) {
 
     supabase.auth.getSession().then(async ({ data }) => {
       if (!active) return;
-      setSession(data.session);
-      await loadProfile(data.session?.user?.id);
+      let current = data.session;
+      if (current) {
+        // Confirm with the server that this account still exists. If it was
+        // deleted, the saved login is stale, so clear it from this browser.
+        const { error } = await supabase.auth.getUser();
+        if (error && [401, 403, 404].includes(error.status)) {
+          await supabase.auth.signOut({ scope: "local" });
+          current = null;
+        }
+        if (!active) return;
+      }
+      setSession(current);
+      await loadProfile(current?.user?.id);
       if (active) setLoading(false);
     });
 
