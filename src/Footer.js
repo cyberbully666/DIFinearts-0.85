@@ -16,7 +16,7 @@ const Footer = () => {
         <div className="df-footer-brand">
           <img src={logo} alt="DIFinearts" />
           <p>
-            Original contemporary art for workplaces, curated in New Delhi.
+            Original contemporary art for workplaces, curated in New Delhi, for the world.
           </p>
         </div>
 
