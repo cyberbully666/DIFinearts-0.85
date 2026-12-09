@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "./portal/AuthContext";
-import logo from "./assets/logo.jpg";
+import logo from "./assets/logo-new.png";
 import "./Navbar.css";
 
 function Navbar() {
