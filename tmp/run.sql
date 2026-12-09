@@ -1,5 +1,4 @@
--- DIFinearts: Artist Agreement and Artist NDA without schedules (new versions; older versions kept but hidden)
-
+-- DIFinearts: Artist Agreement with penalty blanks moved to Detailed Documents (new version; older versions kept but hidden)
 do $do$
 declare v int;
 begin
@@ -77,7 +76,7 @@ Where the applicable Detailed Document states that rental or lease placement is 
 Before placing an Artwork with a customer, the Company shall (i) receive the security amount and evidence of insurance required under that agreement, and (ii) ensure the Artwork is insured for not less than its appraised value under a policy that names the Artist as Additional Insured and Loss Payee, as required by Article 13.1. The Company remains responsible to the Artist under Articles 7, 13 and 14 for the Artwork while it is with a customer.
 
 2.6 Detailed Documents
-(a) This Agreement sets out the general terms on which the Company will exhibit, market, sell, rent and lease Artworks for the Artist. The Parties acknowledge that the particulars of each consignment will be recorded in further, more detailed documents that the Artist will be asked to sign later (each a “Detailed Document”). Detailed Documents may include: (i) a consignment and artwork specification identifying each Artwork and recording its reference number, medium, dimensions, appraised value and Minimum Sale Price, the Exhibition Period, the exhibition venues, the Territory, the Return Date, whether the consignment is exclusive and whether rental or lease placement is permitted; (ii) the financial and commission terms, including the Commission, the Artist’s share of rental or lease charges, any introductory fee on a Personal Sale and the allocation of delivery and exhibition charges; (iii) a Private Consignment Addendum; (iv) an originality certificate; (v) a condition report; (vi) an exhibition schedule; and (vii) a certificate of transfer of ownership.
+(a) This Agreement sets out the general terms on which the Company will exhibit, market, sell, rent and lease Artworks for the Artist. The Parties acknowledge that the particulars of each consignment will be recorded in further, more detailed documents that the Artist will be asked to sign later (each a “Detailed Document”). Detailed Documents may include: (i) a consignment and artwork specification identifying each Artwork and recording its reference number, medium, dimensions, appraised value and Minimum Sale Price, the Exhibition Period, the exhibition venues, the Territory, the Return Date, whether the consignment is exclusive and whether rental or lease placement is permitted; (ii) the financial and commission terms, including the Commission, the Artist’s share of rental or lease charges, any introductory fee on a Personal Sale, the allocation of delivery and exhibition charges, and the rates and caps of the compensation and penalties referred to in Articles 4.7, 4.8, 4.10 and 6A.5; (iii) a Private Consignment Addendum; (iv) an originality certificate; (v) a condition report; (vi) an exhibition schedule; and (vii) a certificate of transfer of ownership.
 (b) Signing this Agreement does not by itself consign any Artwork. No Artwork is consigned, and the Exhibition Period, the Commission, the Minimum Sale Price, the Return Date, the appraised value, the Territory and every other term that this Agreement leaves to a Detailed Document do not apply to any Artwork, until a Detailed Document for that Artwork has been signed by the Artist and accepted by the Company. Uploading an Artwork or its images to the Artist’s account on the DIFinearts artist portal for review does not, by itself, consign that Artwork or oblige the Company to accept it.
 (c) “Minimum Sale Price” means the lowest price at which the Company may sell an Artwork without the Artist’s prior written consent, as stated for that Artwork in the applicable Detailed Document. A reference in this Agreement to “the applicable Detailed Document” is a reference to the Detailed Document signed for the Artwork or transaction concerned.
 (d) Each Detailed Document is supplemental to, and forms part of, this Agreement. If there is a conflict, this Agreement prevails, except that a Detailed Document prevails as to the particulars of the Artwork or transaction it records (such as price, Commission, period, venue and Territory) to the extent it expressly says so. No Detailed Document may reduce the Artist’s rights under Article 11 (Intellectual Property, Moral Rights and Licensing) unless the Artist expressly agrees to that reduction in writing, with reference to Article 11.
@@ -141,17 +140,17 @@ Notwithstanding Article 4.2, if the Difinearts Collective L.L.P Company requires
 The Artist agrees to use best efforts to arrange secure transit and delivery within the prescribed 72hour window.
 The Difinearts Collective L.L.P Company shall bear all express delivery charges, insurance, and installation costs arising from such expedited delivery.
 The Difinearts Collective L.L.P Company shall issue the Condition Report and Receiving Order within twelve (12) hours of receipt under the 72-Hour Delivery Protocol.
-Any delay in delivery by the Artist under this Protocol, beyond the 72-hour window without prior written notice, shall entitle the Art Company to recover documented losses from the Artist arising from the delay, subject to a maximum cap of INR [Insert Amount].
+Any delay in delivery by the Artist under this Protocol, beyond the 72-hour window without prior written notice, shall entitle the Art Company to recover documented losses from the Artist arising from the delay, subject to any maximum cap stated in the applicable Detailed Document.
 
 4.8 Delay by the Artist
-In the event the Artist fails to make the Artwork available for collection or delivery within the time specified in the applicable Detailed Document or the Receiving Order, such failure shall constitute an "Artist Delay." Upon an Artist Delay, the Artist shall be liable to pay the Difinearts Collective L.L.P Company a daily compensation of INR [_____] (Rupees ______________ only) for each working day of delay, up to a maximum of ten (10) working days.
+In the event the Artist fails to make the Artwork available for collection or delivery within the time specified in the applicable Detailed Document or the Receiving Order, such failure shall constitute an "Artist Delay." Upon an Artist Delay, the Artist shall be liable to pay the Difinearts Collective L.L.P Company daily compensation at the rate stated in the applicable Detailed Document for each working day of delay, up to a maximum of ten (10) working days. No daily compensation is payable under this clause unless such a rate is so stated.
 If the Artist Delay exceeds seven (7) working days without written explanation, the Difinearts Collective L.L.P Company may remove the Artwork from the exhibition without further liability.
 
 4.9 Exclusions
 Penalties under this Article shall not apply where delay is caused by: (a) a Force Majeure event duly notified in writing within forty-eight (48) hours of occurrence; (b) damage in transit attributable to the other Party's logistics arrangements; or (c) any government-imposed restriction on movement of goods.
 
 4.10 Penalty for Exhibition Day Non-Delivery
-Failure to deliver and install an Artwork designated for exhibition before the Exhibition Day shall attract a penalty of INR [_____] per Artwork per day, in addition to any other remedies available to the non-defaulting Party under this Agreement or applicable law.
+Failure to deliver and install an Artwork designated for exhibition before the Exhibition Day shall attract a penalty, per Artwork per day, at the rate stated in the applicable Detailed Document (and no penalty is payable under this clause unless such a rate is so stated), in addition to any other remedies available to the non-defaulting Party under this Agreement or applicable law.
 
 ARTICLE 5: EXHIBITION — SCHEDULE AND MANAGEMENT
 
@@ -188,7 +187,7 @@ The Artist shall ensure that at no point the number of available Artwork(s) with
 
 6A.5 Penalty for Non-Compliance:
 In the event the Artist fails to:
-• maintain the minimum number of Artwork(s), or provide timely replacement Artwork(s), the Artist shall be liable to pay a penalty of INR [5,000–10,000] per day per Artwork, subject to a maximum of INR [___], for the period of default.
+• maintain the minimum number of Artwork(s), or provide timely replacement Artwork(s), the Artist shall be liable to pay a penalty per day per Artwork at the rate, and subject to the maximum amount, stated in the applicable Detailed Document, for the period of default. No penalty is payable under this clause unless the applicable Detailed Document states both a rate and a maximum.
 
 6A.6 Right to Procure or Adjust:
 In case of continued failure beyond three (3) days, the Difinearts Collective L.L.P Company shall have the right to:
@@ -450,129 +449,6 @@ All notices shall be in writing and delivered by hand, registered post, or email
 ELECTRONIC EXECUTION
 
 This Agreement is executed electronically under the Information Technology Act, 2000. By typing their full legal name and accepting this Agreement on the DIFinearts artist portal, the Artist signs it and agrees to be bound by it. The Company signs by publishing this Agreement on the portal and by approving the Artist's profile. The portal records the Artist's typed name, the date and time of signing, the version of this Agreement and a cryptographic fingerprint (SHA-256) of its text, and the Artist may download a signed copy at any time. Detailed Documents are signed separately, as set out in Article 2.6.$body$, true);
-end $do$;
-
-do $do$
-declare v int;
-begin
-  select coalesce(max(version), 0) + 1 into v from public.legal_documents where slug = 'artist-nda';
-  update public.legal_documents set is_current = false where slug = 'artist-nda';
-  insert into public.legal_documents (slug, title, version, body, is_current)
-  values ('artist-nda', 'Artist Non-Disclosure Agreement', v, $body$ARTIST NON-DISCLOSURE AND CONFIDENTIALITY AGREEMENT
-
-THIS AGREEMENT
-This Artist Non-Disclosure and Confidentiality Agreement (“Agreement”) is executed electronically on the date on which the Artist signs it on the DIFinearts artist portal, as recorded in the signature record.
-
-BETWEEN
-DIFINEARTS COLLECTIVE L.L.P, a limited liability partnership incorporated under the Limited Liability Partnership Act, 2008 and having its Registered Office at 100 Shivalik Apartments, Alaknanda, New Delhi 110019 (hereinafter referred to as the “Company” or “Disclosing Party”, which expression shall, unless repugnant to the context, include its successors, affiliates, subsidiaries and permitted assigns).
-AND
-The artist whose full name, email address, phone number and city are recorded in the artist’s account on the DIFinearts artist portal, and who signs this Agreement electronically on the portal, being empanelled as an artist with the Difinearts Collective L.L.P under the Artist–Company Consignment, Exhibition and Services Agreement (the “Consignment Agreement”) (hereinafter referred to as the “Artist” or “Receiving Party”, which expression shall include his/her legal heirs, representatives and permitted assigns).
-The Difinearts Collective L.L.P and the Artist shall hereinafter be collectively referred to as the “Parties.” Difinearts Collective L.L.P shall also be referred to as the “Company” or “Company’s” throughout this agreement.
-RECITALS: WHEREAS:
-A. The Difinearts Collective L.L.P Company is engaged in the business of creation, development, promotion, licensing and commercialization of artworks, creative content, artistic designs, digital artwork and related intellectual property.
-B. During the course of engagement, the Difinearts Collective L.L.P Company may disclose certain confidential and proprietary information to the artist. The purpose of this Agreement is to protect such information from unauthorized disclosure or misuse.
-C. The Difinearts Collective L.L.P Company desires to protect such confidential information and intellectual property from unauthorized use or disclosure.
-D. The Artist agrees to be bound by the terms and obligations contained herein.
-NOW THEREFORE, in consideration of the mutual covenants contained herein, the Parties agree as follows:
-
-1. DEFINITIONS
-The Artist acknowledges that during the course of engagement with the Difinearts Collective L.L.P Company, he/she will gain access to confidential, proprietary and commercially sensitive information including artwork, creative concepts, trade secrets, and strategic business data.
-The purpose of this Agreement is to ensure absolute confidentiality and protection of the Difinearts Collective L.L.P Company’s intellectual property and business information.
-“Confidential Information” means all non-public information of or about the Company, in any form (written, oral, electronic or otherwise), including trade secrets, artwork drafts and files, digital artwork files, creative concepts, client and buyer details, pricing, financial records, business plans and marketing strategies, but excluding information described in Clause 4A.
-
-2. PURPOSE OF THIS AGREEMENT
-The purpose of this Agreement is to:
-Protection of Confidential Information The primary intent of this Agreement is to establish a rigorous framework for the safeguarding of the Company’s Confidential Information. This includes, but is not limited to, trade secrets, proprietary data, financial records, client lists, and strategic business plans. The Artist acknowledges that such information constitutes a valuable, special, and unique asset of the Company, and hereby agrees to maintain absolute secrecy and refrain from any unauthorized disclosure or use of said information for the duration of their engagement and thereafter.
-Safeguarding of Intellectual Property This Agreement serves to protect the Company’s Intellectual Property, being its trademarks, brand identity, website and artist portal, software, marketing collateral, client and buyer information, business methods and other materials created by or for the Company (the “Company Materials”). The Artist’s own artworks, and the copyright and moral rights in them, belong to the Artist as set out in the Consignment Agreement, and nothing in this Agreement transfers them to the Company.
-All inventions, discoveries, improvements, and copyrightable works—whether or not patentable or registrable—conceived or developed by the Artist within the scope of their engagement are deemed "works made for hire." The Artist hereby irrevocably assigns all rights, titles, and interests in such IP to the Difinearts Collective L.L.P Company, ensuring the Company’s exclusive right to exploit, license, and defend its technological and creative innovations.
-Prevention of Asset Misuse To maintain the integrity of the Difinearts Collective L.L.P Company’s market position, this Agreement prohibits the unauthorized use or misappropriation of Artistic and Commercial Assets. This provision extends to trademarks, brand identities, marketing collateral, and creative designs. The Artist is strictly prohibited from utilizing these assets for personal gain or in any manner that conflicts with the Company’s commercial interests, ensuring that the goodwill and reputation of the Company remain uncompromised by internal negligence or external competitive exploitation.
-Establishment of Legal Obligations Finally, this Agreement is executed to impose clear, binding Legal Obligations upon the Artist. By entering into this Agreement, the Artist assumes a duty of confidentiality and care toward the Difinearts Collective L.L.P Company. These obligations provide the Difinearts Collective L.L.P Company with necessary legal recourse, including but not limited to injunctive relief and monetary damages, in the event of a breach of contract. This ensures that the rights of the
-Difinearts Collective L.L.P Company are enforceable under the governing jurisdiction and that the Artist is fully apprised of the consequences of non-compliance.
-3. Trade Secrets "Trade Secrets" shall encompass all confidential, proprietary, and high-value information, including but not limited to the Difinearts Collective L.L.P Company’s artistic techniques and creative production processes. This includes any specialized methodologies, "know-how," and unique workflows utilized in the creation and execution of the Company’s artistic output.
-Such processes are recognized as providing a distinct competitive advantage and are subject to reasonable efforts by the Company to maintain their absolute secrecy.
-Furthermore, this definition extends to all proprietary artistic methods and unique design systems developed or refined by the Company. This includes structured frameworks, stylistic algorithms, and systematic approaches to visual composition that are not generally known or readily ascertainable by the public or competitors. These systems constitute the core intellectual capital of the Company and are protected as trade secrets to the fullest extent permitted under applicable law.
-Finally, "Trade Secrets" shall include the Difinearts Collective L.L.P Company’s strategic business methodologies, specifically focusing on proprietary client acquisition methods and business development tactics. These include specialized lead-generation processes, niche market identification strategies, and custom-tailored engagement protocols that enable the Company to secure and maintain its market position. The Artist acknowledges that these methods are of significant economic value and that any misappropriation thereof would constitute a material breach of confidentiality.
-Trade secrets shall remain confidential perpetually.
-
-4. OBLIGATIONS OF CONFIDENTIALITY
-The Artist acknowledges and agrees to maintain the strict confidentiality of all Confidential Information obtained during the course of their engagement. Confidential Information shall include, but is not limited to, any proprietary data, trade secrets, business strategies, client details, financial information, and any other sensitive materials not publicly available.
-The Artist shall not disclose, reveal, or permit access to any Confidential Information to any third party without the prior express written consent of the Company. This obligation extends beyond the term of engagement and remains in effect for the period stated in Clause 9 (and, for Trade Secrets, as stated in Clause 3), unless otherwise agreed in writing by the Company.
-The Artist agrees to use Confidential Information solely for the purpose of exercising their rights and performing their obligations under the Consignment Agreement. Such information shall not be exploited for personal gain, nor used in any manner that could be detrimental to the interests of the Company.
-The Artist shall exercise at least the same degree of care in protecting Confidential Information as is used to protect their own confidential or proprietary information, but in no event less than reasonable care. This includes implementing appropriate safeguards to prevent any unauthorized access, disclosure, or use of such information.
-
-4A. EXCLUSIONS
-The obligations in this Agreement do not apply to information that the Artist can show: (a) is or becomes publicly available other than through the Artist’s breach; (b) was lawfully known to the Artist before it was disclosed by the Company; (c) is independently developed by the Artist without use of Confidential Information; or (d) is required to be disclosed by law, regulation or court order, provided that the Artist gives the Company prompt written notice where the law permits so that the Company may seek protection.
-
-5. INTELLECTUAL PROPERTY OWNERSHIP
-The Company owns all intellectual property rights in the Company Materials. The Artist shall not use, copy or adapt the Company Materials except as the Consignment Agreement or the Company permits in writing. The Artist retains ownership of the copyright and moral rights in the Artist’s own artworks, as set out in the Consignment Agreement. Nothing in this Agreement assigns any of the Artist’s copyright to the Company.
-The Company shall be the exclusive owner of the intellectual property rights in the Company Materials.
-6. ARTIST’S COPYRIGHT RETAINED
-The Artist retains all copyright and intellectual property rights worldwide in the Artist’s own artworks. The Company holds only the limited licence granted by the Artist in the Consignment Agreement. No assignment of copyright is made by this Agreement.
-
-7. USE OF ARTWORK IMAGES
-The Company may reproduce, publish and display images of the Artist’s artworks only as permitted by the licence in the Consignment Agreement. Nothing in this Agreement gives the Company any wider right in the Artist’s artworks. Photographs, catalogue layouts and other materials made by the Company itself remain Company Materials.
-8. THE ARTIST’S OWN PORTFOLIO
-The Artist may show their own artworks, including works consigned to the Company, in their portfolio and on their own websites and social media, subject to any exclusivity, confidentiality or private-consignment terms in the Consignment Agreement. The Artist shall not disclose Confidential Information in doing so, including buyer identities, pricing, and the Company’s unannounced exhibition or business plans.
-
-9. CONFIDENTIALITY PERIOD
-The Artist shall maintain confidentiality:
-During the course of engagement with The Difinearts Collective L.L.P Company, the artist shall not disclose any confidential information to any person or entity without prior written consent.
-Even after termination, resignation, or completion of services, the artist shall not disclose, share, or utilize any confidential information of the Difinearts Collective L.L.P Company for a period of TWO (2) YEARS.
-This obligation shall survive termination of the working relationship between the Parties.
-However, trade secrets shall remain confidential forever.
-
-10. NO RECORDING OR UNAUTHORIZED DOCUMENTATION
-The artist shall not record, photograph, video capture or digitally reproduce any confidential meetings, presentations, artworks or discussions without the prior written consent of the Difinearts Collective L.L.P Company.
-
-11. END OF ENGAGEMENT
-Either party may end the Artist’s empanelment with the Company as provided in the Consignment Agreement. This Agreement continues to apply after the engagement ends, as stated in Clauses 9 and 12.
-Throughout the notice period, the Artist must fulfil all duties, protect Confidential Information and Intellectual Property, and cooperate with the Company in transitioning responsibilities, including returning company property and signing necessary documents.
-Failure to provide full notice may result in forfeiting certain benefits, in accordance with labour laws.
-
-12. RETURN OR DESTRUCTION OF CONFIDENTIAL INFORMATION
-Upon termination of engagement or upon request by The Difinearts Collective L.L.P Company, the artist shall: i. ii.
-Return all confidential documents, materials, Passwords and access credentials, Storage devices, Creative drafts, files, artwork drafts and digital data.
-Permanently delete any electronic copies in his/her possession.
-
-13. NON-DISPARAGEMENT
-The Artist agrees not to make or share any negative, misleading, or harmful comments about the Difinearts Collective L.L.P Company, its leaders, or staff during and after their engagement. This includes all types of communication, especially on social media, online platforms, or in public statements, that could hurt The Difinearts Collective L.L.P Company’s reputation. The Artist understands that their online and public comments can have longlasting effects and must be respectful and truthful. They also agree not to speak publicly about The Difinearts Collective L.L.P Company’s internal matters or proprietary information without prior approval, unless legally required, in which case they will notify The Difinearts Collective L.L.P Company promptly.
-
-14. BREACH AND REMEDIES
-The artist acknowledges that unauthorized disclosure of Confidential Information may cause irreparable harm to The Difinearts Collective L.L.P Company.
-In case of breach:
-1. The Difinearts Collective L.L.P Company shall be entitled to injunction, damages and other legal remedies.
-2. The artist shall indemnify and compensate The Difinearts Collective L.L.P Company for any financial loss, legal costs, reputational damage or liability arising from such breach.
-
-15. LIQUIDATED DAMAGES
-In the event of breach of this Agreement, the Artist shall be liable to pay ₹25,00,000 (Rupees Twenty-Five Lakhs Only) as liquidated damages, without prejudice to other remedies available under law.
-
-16. INJUNCTIVE RELIEF
-The Difinearts Collective L.L.P Company shall be entitled to seek injunction or equitable relief to prevent unauthorized disclosure or misuse of Confidential Information.
-
-17. INTERIM RELIEF
-The Difinearts Collective L.L.P Company may approach a competent court under Section 9 of the Arbitration and Conciliation Act, 1996 for interim protection including injunctions and preservation of intellectual property.
-
-18. INDEMNIFICATION
-The Artist shall indemnify and hold harmless The Difinearts Collective L.L.P Company against any losses, damages or liabilities caused due to breach of this Agreement.
-
-19. GOVERNING LAW & ARBITRATION
-This Agreement shall be governed by the laws of India. Any dispute arising under this Agreement shall be resolved through arbitration under the Arbitration and Conciliation Act, 1996.
-Seat of Arbitration: New Delhi Language: English
-
-20. SEVERABILITY
-If any provision of this Agreement is declared invalid or unenforceable by a court of competent jurisdiction, the remaining provisions shall continue in full force and effect.
-
-21. ENTIRE AGREEMENT
-This Agreement constitutes the entire understanding between the Parties regarding confidentiality, subject to any Further Document signed under Clause 22.
-
-22. FURTHER DETAILED DOCUMENTS
-22.1 The Artist acknowledges that, in addition to this Agreement, the Company will ask the Artist to sign further and more detailed confidentiality documents from time to time (each a “Further Document”), for example a statement of the specific categories of Confidential Information concerned, a confidentiality undertaking specific to a project, exhibition or buyer, or an individual declaration by the Artist.
-22.2 Each Further Document supplements this Agreement. If there is a conflict, a Further Document prevails only as to the specific matter it covers, and no Further Document may reduce the Artist’s rights under Clauses 6, 7 and 8 unless the Artist expressly agrees to that reduction in writing, with reference to those clauses.
-22.3 The Artist’s obligations under this Agreement apply whether or not a Further Document has been signed. The Company shall give the Artist each Further Document in writing or on the portal, with a reasonable opportunity to read it before signing, and a Further Document may be signed electronically, including on the portal.
-
-ELECTRONIC EXECUTION
-
-This Agreement is executed electronically under the Information Technology Act, 2000. By typing their full legal name and accepting this Agreement on the DIFinearts artist portal, the Artist signs it and agrees to be bound by it. The Company signs by publishing this Agreement on the portal and by approving the Artist’s profile. The portal records the Artist’s typed name, the date and time of signing, the version of this Agreement and a cryptographic fingerprint (SHA-256) of its text, and the Artist may download a signed copy at any time.$body$, true);
 end $do$;
 
 select slug, version, is_current, length(body) as characters from public.legal_documents order by slug, version;
