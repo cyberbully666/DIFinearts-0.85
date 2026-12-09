@@ -16,7 +16,8 @@
 }
 
 .df-footer-brand img {
-  width: 150px;
+  width: 190px;
+  max-width: 70%;
   height: auto;
   display: block;
 }
