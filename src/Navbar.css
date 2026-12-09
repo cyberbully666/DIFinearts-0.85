@@ -205,3 +205,9 @@
     color: var(--df-ink);
   }
 }
+
+/* No focus box around the header logo (it showed up after email links on phones). */
+.df-nav-logo:focus,
+.df-nav-logo:focus-visible {
+  outline: none;
+}
