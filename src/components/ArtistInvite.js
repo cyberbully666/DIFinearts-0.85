@@ -8,7 +8,7 @@ import "./ArtistInvite.css";
   A visitor who closes it will not see it again for REMEMBER_DAYS days.
 */
 const ENABLED = true;
-const SHOW_AFTER_MS = 5000;
+const SHOW_AFTER_MS = 2500;
 const REMEMBER_DAYS = 7;
 const STORAGE_KEY = "difinearts-artist-invite-closed";
 

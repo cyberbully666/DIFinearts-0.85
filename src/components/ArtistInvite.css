@@ -62,6 +62,17 @@
   color: var(--df-ink, #1d1d1b);
 }
 
+@keyframes df-invite-in-top {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes df-invite-in {
   from {
     opacity: 0;
@@ -73,14 +84,17 @@
   }
 }
 
-/* Phones: a slim bar along the bottom, easy to reach and easy to close */
+/* Phones: a slim card just under the header. Placed at the top because bottom-fixed
+   elements can hide behind the browser toolbar until the page is scrolled. */
 @media (max-width: 600px) {
   .df-invite {
     left: 12px;
     right: 12px;
-    bottom: 12px;
+    top: 100px;
+    bottom: auto;
     width: auto;
     padding: 14px 16px;
+    animation-name: df-invite-in-top;
   }
   .df-invite-title {
     font-size: 20px;
