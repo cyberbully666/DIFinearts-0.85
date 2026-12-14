@@ -9,15 +9,17 @@
   background: var(--df-white, #fff);
   color: var(--df-ink, #1d1d1b);
   border: 1px solid var(--df-line, #dcdcd6);
-  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.35);
+  border-top: 4px solid var(--df-indigo, #2c3e73);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 22px 48px -12px rgba(20, 28, 60, 0.5);
   animation: df-invite-in 0.5s ease both;
 }
 
 .df-invite-title {
   margin: 0 28px 4px 0;
   font-family: var(--df-serif);
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.15;
 }
 
 .df-invite-text {
@@ -30,17 +32,23 @@
 
 .df-invite-link {
   display: inline-block;
+  box-sizing: border-box;
   font-family: var(--df-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--df-ink, #1d1d1b);
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--df-indigo, #2c3e73);
   text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid currentColor;
+  padding: 11px 20px;
 }
 
 .df-invite-link:hover {
-  opacity: 0.7;
+  background: var(--df-indigo-dark, #1f2d56);
+}
+
+.df-invite-link:focus-visible {
+  outline: 2px solid var(--df-ink, #1d1d1b);
+  outline-offset: 2px;
 }
 
 .df-invite-close {
@@ -97,7 +105,11 @@
     animation-name: df-invite-in-top;
   }
   .df-invite-title {
-    font-size: 20px;
+    font-size: 23px;
+  }
+  .df-invite-link {
+    display: block;
+    text-align: center;
   }
   .df-invite-text {
     font-size: 14px;
