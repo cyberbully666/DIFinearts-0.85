@@ -70,7 +70,7 @@ export default function ArtistInvite() {
       </button>
       <p className="df-invite-title">Are you an artist?</p>
       <p className="df-invite-text">
-        Create an artist account and upload your work for our upcoming exhibitions.
+        Create an artist account and upload your work to get featured on DIFinearts.
       </p>
       <Link to="/artists/join" className="df-invite-link" onClick={rememberClosed}>
         Join as an artist
