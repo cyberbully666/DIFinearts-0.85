@@ -8,6 +8,7 @@ import Footer from "./Footer";
 import About from "./about/About";
 import CataloguePage from "./catalogue/CataloguePage";
 import ScrollToTop from "./components/ScrollToTop";
+import ArtistInvite from "./components/ArtistInvite";
 
 import { AuthProvider } from "./portal/AuthContext";
 import ArtistJoin from "./portal/ArtistJoin";
@@ -26,6 +27,7 @@ function App() {
         <ScrollToTop />
 
         <Navbar />
+        <ArtistInvite />
 
         <Routes>
           {/* HOME PAGE */}

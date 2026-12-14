@@ -1,0 +1,102 @@
+.df-invite {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
+  width: 300px;
+  box-sizing: border-box;
+  padding: 18px 20px 18px;
+  background: var(--df-white, #fff);
+  color: var(--df-ink, #1d1d1b);
+  border: 1px solid var(--df-line, #dcdcd6);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.35);
+  animation: df-invite-in 0.5s ease both;
+}
+
+.df-invite-title {
+  margin: 0 28px 4px 0;
+  font-family: var(--df-serif);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.df-invite-text {
+  margin: 0 0 14px;
+  font-family: var(--df-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #55554f;
+}
+
+.df-invite-link {
+  display: inline-block;
+  font-family: var(--df-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--df-ink, #1d1d1b);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.df-invite-link:hover {
+  opacity: 0.7;
+}
+
+.df-invite-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  color: #77776f;
+  cursor: pointer;
+}
+
+.df-invite-close:hover {
+  color: var(--df-ink, #1d1d1b);
+}
+
+@keyframes df-invite-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones: a slim bar along the bottom, easy to reach and easy to close */
+@media (max-width: 600px) {
+  .df-invite {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 14px 16px;
+  }
+  .df-invite-title {
+    font-size: 20px;
+  }
+  .df-invite-text {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .df-invite-close {
+    top: 4px;
+    right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-invite {
+    animation: none;
+  }
+}
