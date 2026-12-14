@@ -62,7 +62,7 @@ export default function ArtistInvite() {
   if (!ENABLED || !ready || closed || hidden) return null;
 
   return (
-    <aside className="df-invite" role="complementary" aria-label="Artist sign-up">
+    <aside className="df-invite" aria-label="Artist sign-up">
       <button type="button" className="df-invite-close" onClick={close} aria-label="Close">
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
           <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
